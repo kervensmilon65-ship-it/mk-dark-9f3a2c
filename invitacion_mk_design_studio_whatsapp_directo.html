@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1efff">
+  <title>Aplicación | MK Design Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px 44px;
+      background: #f1efff; color: #171725;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .wrap { width: 100%; max-width: 650px; margin: 0 auto; }
+    .hero {
+      background: #3045f5; color: white; border-radius: 28px;
+      padding: 34px 28px; margin-bottom: 42px;
+    }
+    .hero h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.8px; }
+    .hero p { font-size: 17px; line-height: 1.5; margin: 0; color: #eef0ff; }
+    form { display: flex; flex-direction: column; gap: 25px; }
+    .field { display: flex; flex-direction: column; gap: 10px; }
+    label { font-size: 17px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; border: 2px solid #d4d0ed; border-radius: 18px;
+      background: #fff; color: #171725; padding: 17px 18px;
+      font: inherit; font-size: 17px; outline: none;
+      min-height: 58px;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #5364ff; }
+    textarea { min-height: 138px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #85858d; }
+    button {
+      min-height: 66px; border: 0; border-radius: 19px;
+      background: #3045f5; color: white; font-size: 19px;
+      font-weight: 700; cursor: pointer; margin-top: 1px;
+    }
+    button:active { transform: scale(.99); }
+    .challenge {
+      background: white; border: 2px solid #d4d0ed;
+      border-radius: 25px; padding: 24px 22px; margin-top: 48px;
+    }
+    .challenge h2 { margin: 0 0 14px; font-size: 22px; }
+    .challenge p { margin: 0; font-size: 17px; line-height: 1.65; }
+    .hint { margin: -15px 0 0; color: #656579; font-size: 13px; line-height: 1.45; }
+    @media (max-width: 420px) {
+      body { padding: 18px 14px 34px; }
+      .hero { padding: 30px 22px; border-radius: 25px; margin-bottom: 34px; }
+      label { font-size: 16px; }
+      input, select, textarea { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>Aplica al equipo de MK Design Studio</h1>
+      <p>Cuéntanos qué sabes hacer y cómo puedes aportar. Toma 2 minutos.</p>
+    </header>
+
+    <form id="applicationForm">
+      <div class="field">
+        <label for="name">Nombre</label>
+        <input id="name" name="name" type="text" placeholder="Tu nombre y apellido" maxlength="90" required>
+      </div>
+
+      <div class="field">
+        <label for="age">Edad</label>
+        <input id="age" name="age" type="number" min="13" max="99" placeholder="Tu edad" required>
+      </div>
+
+      <div class="field">
+        <label for="gender">Género</label>
+        <select id="gender" name="gender" required>
+          <option value="">Selecciona</option>
+          <option>Hombre</option>
+          <option>Mujer</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="country">País</label>
+        <select id="country" name="country" required>
+          <option value="">Selecciona tu país</option>
+          <option>🇦🇷 Argentina</option>
+          <option>🇧🇴 Bolivia</option>
+          <option>🇧🇷 Brasil</option>
+          <option>🇧🇿 Belice</option>
+          <option>🇨🇱 Chile</option>
+          <option>🇨🇴 Colombia</option>
+          <option>🇨🇷 Costa Rica</option>
+          <option>🇨🇺 Cuba</option>
+          <option>🇪🇨 Ecuador</option>
+          <option>🇸🇻 El Salvador</option>
+          <option>🇬🇹 Guatemala</option>
+          <option>🇭🇹 Haití</option>
+          <option>🇭🇳 Honduras</option>
+          <option>🇲🇽 México</option>
+          <option>🇳🇮 Nicaragua</option>
+          <option>🇵🇦 Panamá</option>
+          <option>🇵🇾 Paraguay</option>
+          <option>🇵🇪 Perú</option>
+          <option>🇵🇷 Puerto Rico</option>
+          <option>🇩🇴 República Dominicana</option>
+          <option>🇺🇾 Uruguay</option>
+          <option>🇻🇪 Venezuela</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="tools">Herramientas de IA que usas</label>
+        <input id="tools" name="tools" type="text" placeholder="ChatGPT, Claude, CapCut, Midjourney...">
+      </div>
+
+      <div class="field">
+        <label for="work">Algo que hayas hecho con IA (link o descripción)</label>
+        <textarea id="work" name="work"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="hours">Horas por semana que puedes dedicar</label>
+        <input id="hours" name="hours" type="number" min="1" max="168" placeholder="Ej. 5" required>
+      </div>
+
+      <button type="submit">Enviar por WhatsApp</button>
+      <p class="hint">Se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+    </form>
+
+    <section class="challenge">
+      <h2>El mini-reto</h2>
+      <p>Si pasas el primer filtro, te pediremos un post y un vídeo corto para un negocio local, hechos con IA, en menos de una hora.</p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('applicationForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const get = id => document.getElementById(id).value.trim();
+      const now = new Date();
+      const date = new Intl.DateTimeFormat('es-DO', {
+        day: '2-digit', month: 'long', year: 'numeric'
+      }).format(now);
+
+      const message = [
+        '━━━━━━━━━━━━━━━━━━━━',
+        '      *MK DESIGN STUDIO*',
+        '   *SOLICITUD DE INCORPORACIÓN*',
+        '━━━━━━━━━━━━━━━━━━━━',
+        '',
+        '*A la dirección de MK Design Studio:*',
+        'Por medio de la presente, deseo expresar mi interés en formar parte de su equipo y colaborar en sus proyectos.',
+        '',
+        '*01 · DATOS PERSONALES*',
+        '• *Nombre:* ' + get('name'),
+        '• *Edad:* ' + get('age'),
+        '• *Género:* ' + get('gender'),
+        '• *País:* ' + get('country'),
+        '',
+        '*02 · CONOCIMIENTOS Y EXPERIENCIA*',
+        '• *Herramientas de IA:* ' + (get('tools') || 'No especificado'),
+        '• *Trabajo realizado:* ' + (get('work') || 'No especificado'),
+        '',
+        '*03 · DISPONIBILIDAD*',
+        '• *Horas por semana:* ' + get('hours'),
+        '',
+        'Agradezco el tiempo dedicado a revisar mi solicitud. Quedo atento/a a cualquier información sobre los próximos pasos del proceso.',
+        '',
+        '*Atentamente,*',
+        get('name'),
+        '',
+        'Fecha de solicitud: ' + date,
+        '━━━━━━━━━━━━━━━━━━━━',
+        '_Solicitud enviada desde el formulario oficial de MK Design Studio._'
+      ].join('\n');
+      const url = 'https://api.whatsapp.com/send?phone=18494647526&text=' + encodeURIComponent(message);
+      window.location.href = url;
+    });
+  </script>
+</body>
+</html>
